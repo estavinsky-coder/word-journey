@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0C1527">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>מסע אל תוך התא</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap">
+<link rel="icon" href="/icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
 /* Layout: one narrow game column, like a phone app. A "microscope night" world:
    deep ink background, glowing organelle colors, one card on screen at a time. */
@@ -47,11 +46,6 @@ b{color:var(--amber); font-weight:700}
 .bar-r{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
 .pill{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:14px; display:flex; gap:6px; align-items:center}
 .pill.on{border-color:var(--amber); color:var(--amber)}
-.xp{display:grid; grid-template-columns:auto auto; gap:2px 8px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:5px 12px; font-size:13px}
-.xp .lvl{font-weight:700; color:var(--teal)}
-.xp .xpnum{font-variant-numeric:tabular-nums; color:var(--amber); font-weight:700}
-.xpbar{grid-column:1/-1; height:5px; background:var(--bg2); border-radius:9px; overflow:hidden; min-width:110px}
-.xpbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--amber)); transition:width .6s}
 
 /* buttons */
 .btn{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:12px 20px; font-weight:700; font-size:17px; transition:transform .12s, background .2s}
@@ -65,9 +59,6 @@ b{color:var(--amber); font-weight:700}
 
 /* home */
 .hero{padding-block:18px 8px; display:grid; gap:14px}
-.count{display:inline-flex; gap:12px; align-items:center; align-self:start; justify-self:start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:8px 16px 8px 12px; line-height:1.2}
-.count .cnum{font-family:var(--display); font-size:40px; color:var(--coral); font-variant-numeric:tabular-nums}
-.count small{color:var(--muted)}
 .hero h1{font-size:clamp(34px,8vw,52px); color:var(--fg)}
 .hero p{margin:0; color:var(--muted); max-width:58ch}
 .hero .btn{justify-self:start}
@@ -81,8 +72,6 @@ b{color:var(--amber); font-weight:700}
 .mcard p{margin:0; color:var(--muted); font-size:17px; grid-column:1}
 .mcard .num{grid-row:1/span 3; grid-column:2; font-family:var(--display); font-size:54px; line-height:1; color:var(--mc); align-self:center; font-variant-numeric:tabular-nums}
 .mcard .meta{grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:14px; color:var(--muted)}
-.stars{letter-spacing:2px; font-size:18px; color:var(--line)}
-.stars .on{color:var(--amber)}
 .extras{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px; margin-top:14px}
 .xcard{text-align:right; background:var(--bg2); border:1px dashed var(--line); border-radius:var(--r); padding:16px; display:flex; gap:12px; align-items:center}
 .xcard .emo{font-size:32px}
@@ -246,13 +235,7 @@ b{color:var(--amber); font-weight:700}
 
 /* finish, boss, cards */
 .finish{text-align:center; display:grid; gap:14px; justify-items:center; padding-block:30px}
-.stars-big{font-size:60px; letter-spacing:6px; color:var(--card2)}
-.stars-big .on{color:var(--amber); text-shadow:0 0 18px rgba(255,195,77,.6)}
-.recap{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px 20px; text-align:right; max-width:520px; width:100%}
-.recap h3{font-size:18px; color:var(--teal); margin-bottom:6px}
-.recap ol{margin:0; padding-inline-start:20px}
 .btns{display:flex; flex-wrap:wrap; gap:10px; justify-content:center}
-.hearts{font-size:24px; letter-spacing:4px}
 .boss-top{display:flex; justify-content:space-between; align-items:center; gap:10px; padding-block:8px}
 .prog{height:8px; background:var(--card2); border-radius:9px; overflow:hidden}
 .prog i{display:block; height:100%; background:var(--coral); transition:width .4s}
@@ -265,34 +248,10 @@ b{color:var(--amber); font-weight:700}
 .fcard small{font-family:var(--body); font-size:16px; color:var(--muted)}
 
 /* plan */
-.days{display:grid; gap:10px}
-.day{display:grid; grid-template-columns:auto 1fr; gap:4px 14px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; cursor:pointer}
-.day input{width:24px; height:24px; accent-color:var(--good); grid-row:1/span 2}
-.day .dname{font-weight:700}
-.day .dname small{color:var(--muted); font-weight:400}
-.day .what{color:var(--muted); font-size:17px}
-.day.test{border-color:var(--coral)}
-.day.checked{opacity:.65}
-.day.checked .dname{text-decoration:line-through}
-details.parent{margin-top:18px; background:var(--bg2); border:1px solid var(--line); border-radius:16px; padding:12px 16px}
-details.parent summary{cursor:pointer; font-weight:700}
-details.parent ul{margin:10px 0 0; padding-inline-start:20px; display:grid; gap:6px; font-size:16px}
 
 
-.qa-part{font-family:var(--display); font-size:22px; margin:22px 0 6px; color:var(--amber)}
-.qa-note{margin:0 0 10px; color:var(--muted)}
-.qa-item{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px; display:grid; gap:8px}
-.qa-q{font-weight:700}
-.qa-opts{list-style:none; margin:0; padding:0; display:grid; gap:2px; color:var(--muted)}
-.qa-opts span{font-weight:700; color:var(--fg)}
-.qa-ans{background:rgba(95,224,160,.12); border:1px solid rgba(95,224,160,.5); border-radius:12px; padding:10px 12px; display:grid; gap:4px}
-.qa-ans b{color:var(--good)}
-.qa-show{justify-self:start}
 /* overlays */
-#confetti{position:fixed; inset:0; pointer-events:none; z-index:60}
 .toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--amber); color:#1B1405; font-weight:700; padding:10px 20px; border-radius:999px; z-index:70; box-shadow:0 8px 30px rgba(0,0,0,.4); animation:pop .3s; max-width:calc(100% - 32px); text-align:center}
-.floatxp{position:fixed; z-index:65; pointer-events:none; color:var(--amber); font-weight:800; font-size:20px; animation:up 1s ease forwards}
-@keyframes up{to{transform:translateY(-50px); opacity:0}}
 .ov{position:fixed; inset:0; z-index:80; background:rgba(8,12,24,.86); display:grid; place-items:center; padding:16px}
 .ov-box{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px; max-width:420px; width:100%; display:grid; gap:12px; text-align:center}
 .ov-box ul{text-align:right; margin:0; padding-inline-start:20px}
@@ -305,11 +264,8 @@ details.parent ul{margin:10px 0 0; padding-inline-start:20px; display:grid; gap:
   .slide{padding:20px 16px}
   .dots{order:3; flex-basis:100%; justify-content:flex-start}
   .compare{grid-template-columns:1fr}
-  .brand{display:none}
-  .xp{padding:4px 10px}
   .bar{gap:8px; position:static}
   .pill{padding:6px 10px}
-  .xpbar{min-width:80px}
   .base{width:40px; height:46px; font-size:22px}
   .keys button{width:54px}
 }
@@ -317,67 +273,56 @@ details.parent ul{margin:10px 0 0; padding-inline-start:20px; display:grid; gap:
   *{animation:none!important; transition:none!important}
 }
 </style>
+<link rel="stylesheet" href="/theme/custom.css"><link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
+<style>
+html:root:root:root{--bg2:#f4f8ff;--card2:#e3edfb;--coral:#a8324a;--amber:#7a5200;--teal:#0c6b4e;--violet:#5b3fae;--leaf:#2c6a2f;--sky:#175f9e;--pink:#9c2a68;--cyto:rgba(108,170,255,.16);--vac:rgba(108,170,255,.35)}
+html[data-theme=dark]:root:root:root{--bg2:#18203f;--card2:#2b3768;--coral:#ff9d90;--amber:#ffd27a;--teal:#7fe0b8;--violet:#c3adff;--leaf:#9be09d;--sky:#9ccbff;--pink:#ffa9d3}
+[hidden]{display:none!important}
+b{color:inherit}.lab-box .lab{color:var(--card)!important;font-size:16px}
+html body .wrap{padding-top:12px}html body header.bar{position:static;background:none;border:0;padding-block:0 8px;justify-content:flex-start}
+.pill,.ghost,.btn.ghost,.homebtn{min-height:44px;font-size:16px;color:var(--ink);background:var(--card)}.homebtn{border:1.5px solid var(--line);font-weight:500}
+.pill.on{background:#ffe14d;border-color:#ffe14d;color:#1d2f7a}
+html body .btn{min-height:48px;border-width:1.5px}html body .btn.primary{background:var(--accent);color:var(--accent-ink)}
+.mcard::after{display:none}.mcard{border-inline-start:8px solid var(--mc)}.mcard .tag,.mcard .meta,.qlabel,.tile-h .tg,.info .where,.zoom-stage .an,.lbl{font-size:16px}
+.mcard .done{font-weight:700;color:var(--good)}.lbl{font-family:Rubik,sans-serif}
+.base:not(.empty),.keys button{color:var(--card)}
+.slide,.btn,.mcard{transform:none!important}
+html body .fcard .tile-in,html body .fcard .face{transform:none!important}.fcard:not(.open) .face.back,.fcard.open .face.front{visibility:hidden}
+.remember{background:var(--card);border:1.5px solid var(--line);padding:16px 20px;text-align:right;max-width:520px;width:100%}.remember h3{font-size:20px;margin-bottom:6px}.remember ol{margin:0;padding-inline-start:20px}.remember li+li{margin-top:10px}
+.finish .recap{width:100%}h2,h3{font-weight:700}.slide h2{font-size:25px}.mcard{display:block}.mcard h3{margin:2px 0 4px}.mcard .meta{display:flex}.ghost,.btn.ghost,.lab-box,html body .fcard .face{border-radius:0}
+.cellsvg .sel{filter:drop-shadow(0 0 5px var(--accent))}
+html[data-easy] body header.bar{zoom:1.12}
+</style>
 </head>
 <body>
 
 <div class="wrap" dir="rtl" lang="he">
+  <div class="hrow"><a class="brand" href="/">→ יאללה לומדים</a></div>
   <header class="bar">
-    <button class="brand" data-act="home" aria-label="למפה הראשית">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="17" ry="15" fill="rgba(108,196,255,.18)" stroke="#6CC4FF" stroke-width="2.5"/><circle cx="16" cy="19" r="6" fill="rgba(174,145,255,.5)" stroke="#AE91FF" stroke-width="2"/><ellipse cx="27" cy="25" rx="4.5" ry="2.4" fill="#FF7A6B"/><circle cx="26" cy="12" r="1.6" fill="#FFC34D"/></svg>
-      <span>מסע אל תוך התא</span>
-    </button>
     <div class="bar-r">
       <button class="pill" id="timerBtn" title="טיימר פוקוס של 10 דקות">⏱ <span id="timerTxt">10 דק׳</span></button>
       <button class="pill" id="ttsBtn" title="הקראה אוטומטית של כל מסך">🗣️ הקראה</button>
-      <button class="pill" id="soundBtn" aria-label="צליל">🔊</button>
-      <div class="xp" title="נקודות ניסיון">
-        <span class="lvl" id="lvlName"></span><span class="xpnum" id="xpNum"></span>
-        <span class="xpbar"><i id="xpFill"></i></span>
-      </div>
+      <button class="pill" id="soundBtn" hidden aria-label="צליל">🔊</button>
     </div>
   </header>
   <main id="app"></main>
 </div>
-<canvas id="confetti"></canvas>
 
+<script>window.TRACK_DATA={"page": "cell-quest", "title": "מסע אל תוך התא", "skills": {"life": "מאפייני חיים", "cell": "מבנה התא ואברונים", "dna": "מבנה ה-DNA", "traits": "תכונות תורשתיות ונרכשות"}, "causes": {}, "items": {"q5": {"s": "life"}, "q6": {"s": "life"}, "q15": {"s": "life"}, "q16": {"s": "life"}, "q17": {"s": "life"}, "q20": {"s": "life"}, "q0": {"s": "cell"}, "q2": {"s": "cell"}, "q3": {"s": "cell"}, "q4": {"s": "cell"}, "q13": {"s": "cell"}, "q14": {"s": "cell"}, "q18": {"s": "cell"}, "q19": {"s": "cell"}, "q21": {"s": "cell"}, "q22": {"s": "cell"}, "q23": {"s": "cell"}, "q1": {"s": "dna"}, "q7": {"s": "dna"}, "q8": {"s": "dna"}, "q9": {"s": "dna"}, "q10": {"s": "dna"}, "q11": {"s": "dna"}, "q12": {"s": "dna"}, "q24": {"s": "dna"}, "q25": {"s": "traits"}, "q26": {"s": "traits"}, "q27": {"s": "traits"}}};</script><script src="/track/recap.js"></script>
 <script>
 /* ---------- helpers & state ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const app = $('#app');
-const KEY = 'cell-quest-v1';
-let S = { xp: 0, stars: {}, plan: {}, sound: true };
+const KEY = 'cell-quest-v2';
+let S = { stars: {}, sound: false };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-const LEVELS = [[0,'נוקלאוטיד'],[60,'גן'],[140,'כרומוזום'],[240,'גרעין'],[360,'תא'],[500,'רקמה'],[650,'איבר'],[800,'אלוף המדעים']];
-function levelInfo() {
-  let i = 0; LEVELS.forEach((l, k) => { if (S.xp >= l[0]) i = k; });
-  const cur = LEVELS[i], nxt = LEVELS[i + 1];
-  return { idx: i, name: cur[1], pct: nxt ? (S.xp - cur[0]) / (nxt[0] - cur[0]) : 1 };
-}
 function renderBar() {
-  const L = levelInfo();
-  $('#lvlName').textContent = 'רמה: ' + L.name;
-  $('#xpNum').textContent = S.xp + ' XP';
-  $('#xpFill').style.width = Math.round(L.pct * 100) + '%';
   $('#soundBtn').textContent = S.sound ? '🔊' : '🔇';
   $('#ttsBtn').classList.toggle('on', !!S.tts);
-}
-function addXP(n, el) {
-  const before = levelInfo().idx;
-  S.xp += n; save(); renderBar(); floatXP(n, el);
-  if (levelInfo().idx > before) {
-    setTimeout(() => { toast('רמה חדשה: ' + levelInfo().name); confetti(); sfx('level'); }, 400);
-  }
-}
-function floatXP(n, el) {
-  const r = (el && el.getBoundingClientRect) ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
-  const s = document.createElement('span');
-  s.className = 'floatxp'; s.textContent = '+' + n + ' XP';
-  s.style.left = (r.left + r.width / 2 - 30) + 'px'; s.style.top = (r.top - 10) + 'px';
-  document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
 }
 let toastT;
 function toast(msg) {
@@ -404,22 +349,6 @@ function sfx(type) {
   } catch (e) {}
 }
 
-/* confetti */
-const cv = $('#confetti'), cx = cv.getContext('2d'); let parts = [], raf = null;
-function confetti() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  cv.width = innerWidth; cv.height = innerHeight;
-  const cols = ['#FF7A6B', '#FFC34D', '#3ED8C3', '#AE91FF', '#7DD67F', '#FF8FC7'];
-  for (let i = 0; i < 80; i++) parts.push({ x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 4, s: Math.random() * 8 + 4, c: cols[i % 6], r: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0 });
-  if (!raf) loop();
-}
-function loop() {
-  cx.clearRect(0, 0, cv.width, cv.height);
-  parts.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); });
-  parts = parts.filter(p => p.y < cv.height + 20 && p.life < 240);
-  if (parts.length) raf = requestAnimationFrame(loop); else { raf = null; cx.clearRect(0, 0, cv.width, cv.height); }
-}
-
 /* focus timer */
 let timerEnd = 0, timerInt = null;
 function renderTimer(left) {
@@ -439,10 +368,10 @@ $('#timerBtn').onclick = () => {
   toast('טיימר הופעל: 10 דקות פוקוס');
 };
 function showBreak() {
-  sfx('level'); confetti();
+  sfx('level');
   const ov = document.createElement('div'); ov.className = 'ov'; ov.setAttribute('dir', 'rtl');
-  ov.innerHTML = `<div class="ov-box"><h2>10 דקות פוקוס הושלמו</h2><p>הפסקה של 3 דקות. קום מהכיסא:</p>
-    <ul><li>שתה כוס מים</li><li>תזוז קצת: מתיחות או כמה קפיצות</li><li>תגיד לעצמך בקול דבר אחד שלמדת</li></ul>
+  ov.innerHTML = `<div class="ov-box"><h2>10 דקות פוקוס הושלמו</h2><p>הפסקה של 3 דקות. קמים מהכיסא:</p>
+    <ul><li>שותים כוס מים</li><li>זזים קצת: מתיחות או כמה קפיצות</li><li>אומרים בקול דבר אחד שלמדנו</li></ul>
     <div class="big" id="brk">3:00</div><button class="btn primary">חזרתי, ממשיכים</button></div>`;
   document.body.appendChild(ov);
   const end = Date.now() + 180000;
@@ -463,7 +392,7 @@ function pickVoice() {
 if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function clean(t) {
   const d = document.createElement('div'); d.innerHTML = String(t).replace(/<span class="lab">([^<]*)<\/span>/g, ' $1: ').replace(/<\/span>/g, '</span> ').replace(/<p\b/g, ' <p').replace(/<br\s*\/?>|<\/(p|li|h\d|div)>/gi, '. ');
-  return d.textContent.replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/[←→›>]/g, ', ').replace(/\s+/g, ' ').replace(/\s+([,?.!:])/g, '$1').replace(/,(\s*,)+/g, ',').trim();
+  return d.textContent.replace(/[\p{Extended_Pictographic}️‍]/gu, '').replace(/\u200f/g, '').replace(/[←→›>]/g, ', ').replace(/\s+/g, ' ').replace(/\s+([,?.!:])/g, '$1').replace(/,(\s*,)+/g, ',').trim();
 }
 // Every sentence is pre-recorded in a natural voice (audio/<hash>.mp3).
 // A sentence with no recording falls back to the phone's own voice.
@@ -513,7 +442,7 @@ function hush() {
   if (TTS) try { speechSynthesis.cancel(); } catch (e) {}
 }
 function setRead(t) { READ = t; if (S.tts) speak(t); }
-function sayBtn() { return CAN_SPEAK ? '<button class="ghost say" data-say aria-label="הקרא את המסך">🔈 הקרא</button>' : ''; }
+function sayBtn() { return CAN_SPEAK ? '<button class="ghost say" data-say aria-label="להקריא את המסך">🔈 להקריא</button>' : ''; }
 $('#ttsBtn').onclick = () => {
   S.tts = !S.tts; save(); renderBar();
   if (S.tts) {
@@ -538,7 +467,7 @@ const ORG = {
 const ORG_ORDER = ['membrane', 'cyto', 'nucleus', 'mito', 'wall', 'chloro', 'vac'];
 
 const CELL_SVG = `
-<svg viewBox="0 0 400 300" class="cellsvg" id="cellsvg" role="img" aria-label="תא. לחץ על חלק כדי ללמוד עליו">
+<svg viewBox="0 0 400 300" class="cellsvg" id="cellsvg" role="img" aria-label="תא. לחצו על חלק כדי ללמוד עליו">
   <g class="animal-only">
     <path data-org="cyto" class="cyto" d="M200 28 C290 22 372 70 378 145 C384 222 300 278 205 274 C110 270 22 232 24 150 C26 72 110 34 200 28 Z"/>
     <path class="mem" d="M200 28 C290 22 372 70 378 145 C384 222 300 278 205 274 C110 270 22 232 24 150 C26 72 110 34 200 28 Z"/>
@@ -550,7 +479,7 @@ const CELL_SVG = `
     <rect data-org="wall" class="hit" x="14" y="14" width="372" height="272" rx="22"/>
     <rect class="mem" x="26" y="26" width="348" height="248" rx="14"/>
     <rect data-org="membrane" class="hit" style="stroke-width:9" x="26" y="26" width="348" height="248" rx="14"/>
-    <rect data-org="vac" class="vac" x="175" y="85" width="125" height="110" rx="40"/>
+    <rect data-org="vac" class="vac" x="165" y="105" width="100" height="95" rx="40"/>
   </g>
   <g data-org="nucleus">
     <circle class="nuc" cx="110" cy="150" r="42"/>
@@ -599,7 +528,7 @@ const MISSIONS = [
     recap: ['יצור חי מקיים את כל 7 המאפיינים ביחד: רבייה, הזנה, מבנה תאי, גדילה והתפתחות, הפרשה, נשימה תאית ותנועה עצמית.', 'המשפט לזכור: מסי אוכל, נושם, מזיע, גדל, יש לו ילדים, רץ, וכולו תאים.', 'מכונית ואש עושות חלק מהדברים, אבל אין להן תאים, הן לא גדלות ולא מתרבות. לכן הן לא חיות.'],
     slides: [
       { t: 'info', h: 'מה הופך משהו לחי?', body: DEF('<b>מאפייני חיים</b> הם רשימה של תכונות שכל יצור חי מקיים, בלי יוצא מן הכלל.') + EX('אבן, מכונית וענן לא חיים. חתול, עץ וחיידק חיים.') + '<p>כדי לזכור את הרשימה נשתמש בדוגמה אחת שכולם מכירים: <b>ליונל מסי</b>.</p>' },
-      { t: 'reveal', h: 'מסי כמקרה בוחן', intro: 'פתח את 7 הכרטיסים. בכל כרטיס יש הגדרה של מאפיין חיים, ודוגמה מהחיים של מסי.', tiles: [
+      { t: 'reveal', h: 'מסי כמקרה בוחן', intro: 'פתחו את 7 הכרטיסים. בכל כרטיס יש הגדרה של מאפיין חיים, ודוגמה מהחיים של מסי.', tiles: [
         { icon: '🍝', nm: 'הזנה', def: 'קליטת חומרי מזון מהסביבה, כדי להפיק אנרגיה ולבנות את הגוף. צמחים מייצרים מזון בעצמם.', ex: 'לפני משחק מסי אוכל.' },
         { icon: '💨', nm: 'נשימה תאית', def: 'תהליך כימי שמתרחש בתאים (במיטוכונדריה), שבו מופקת אנרגיה מחומרי המזון.', ex: 'בזמן ריצה מסי נושם מהר, כדי שהתאים יקבלו חמצן להפקת אנרגיה.' },
         { icon: '💧', nm: 'הפרשה', def: 'סילוק של חומרי פסולת שנוצרים בגוף, מתוך הגוף החוצה.', ex: 'מסי מזיע ונושף פחמן דו-חמצני.' },
@@ -608,7 +537,7 @@ const MISSIONS = [
         { icon: '⚽', nm: 'תנועה עצמית', def: 'היכולת של היצור החי, או של חלקים ממנו, לזוז בכוחות עצמו. גם צמח זז: פונה לאור, ופרח נפתח ונסגר.', ex: 'מסי רץ על המגרש.' },
         { icon: '🔬', nm: 'מבנה תאי', def: 'כל יצור חי בנוי מתא אחד לפחות: חד-תאי (תא אחד) או רב-תאי (הרבה תאים).', ex: 'הגוף של מסי בנוי מהמון תאים, כלומר הוא רב-תאי. חיידק הוא חד-תאי.' }
       ] },
-      { t: 'info', h: 'משפט אחד לזכור', body: EX('מסי <b>אוכל</b>, <b>נושם</b>, <b>מזיע</b>, <b>גדל</b>, יש לו <b>ילדים</b>, <b>רץ</b>, ו<b>כולו תאים</b>.', 'דוגמה לזכירה') + '<p>7 חלקים במשפט = 7 מאפיינים. קרא אותו בקול פעמיים, ואז נסה להגיד אותו בלי להסתכל.</p>', tip: '<span>הכלל החשוב: יצור חי מקיים את <b>כולם</b>. מכונית זזה, אבל זה לא מספיק כדי להיות חי.</span>' },
+      { t: 'info', h: 'משפט אחד לזכור', body: EX('מסי <b>אוכל</b>, <b>נושם</b>, <b>מזיע</b>, <b>גדל</b>, יש לו <b>ילדים</b>, <b>רץ</b>, ו<b>כולו תאים</b>.', 'דוגמה לזכירה') + '<p>7 חלקים במשפט = 7 מאפיינים. קראו אותו בקול פעמיים, ואז נסו להגיד אותו בלי להסתכל.</p>', tip: '<span>הכלל החשוב: יצור חי מקיים את <b>כולם</b>. מכונית זזה, אבל זה לא מספיק כדי להיות חי.</span>' },
       { t: 'quiz', q: 'חיידק בנוי מתא אחד בלבד. איך קוראים ליצור כזה?', opts: ['חד-תאי', 'רב-תאי', 'לא חי', 'אברון'], a: 0, ex: 'יצור שבנוי מתא אחד נקרא <b>חד-תאי</b>. גם הוא מקיים את המאפיין <b>מבנה תאי</b>.' },
       { t: 'quiz', q: 'איפה מתרחשת הנשימה התאית?', opts: ['במיטוכונדריה', 'רק בריאות', 'בדופן התא', 'בחלולית'], a: 0, ex: 'נשימה תאית מתרחשת בתוך התאים, <b>במיטוכונדריה</b>. שם מופקת אנרגיה מהמזון.' },
       { t: 'quiz', q: 'מה זה הפרשה?', opts: ['הוצאת פסולת מהגוף', 'אכילת מזון', 'יצירת צאצאים', 'גדילה של הגוף'], a: 0, ex: 'הפרשה = סילוק חומרי פסולת מהגוף: שתן, זיעה, ופחמן דו-חמצני שנושפים החוצה.' },
@@ -633,7 +562,7 @@ const MISSIONS = [
     recap: ['התא הוא היחידה הקטנה ביותר של החיים. החלקים שבתוכו נקראים אברונים.', 'השוואה לעיר: גרעין = עירייה, מיטוכונדריה = תחנת כוח, קרום = שומר בשער, ציטופלזמה = רחובות.', 'רק בתא צמחי: דופן, כלורופלסט וחלולית גדולה. כמו קופסה ירוקה עם בקבוק מים.'],
     slides: [
       { t: 'info', art: ART.cell, h: 'התא = עיר קטנה', body: DEF('<b>התא</b> הוא יחידת החיים הבסיסית ביותר, המשותפת לכל היצורים החיים.') + DEF('<b>אברונים</b> הם חלקים קטנים בתוך התא. לכל אברון יש תפקיד.') + EX('בגוף שלך יש בערך <b>37 טריליון</b> תאים. רואים אותם רק במיקרוסקופ.') + CMP('התא דומה לעיר: יש בו עירייה, תחנת כוח, רחובות ושומר בשער.'), tip: '<span>אברון = "איבר קטן". לגוף יש איברים, לתא יש אברונים.</span>' },
-      { t: 'cell', h: 'סיור בעיר', intro: 'לחץ על כל חלק בתא. גלה את כל 7 החלקים. שלושה מהם מופיעים רק בתא צמחי.' },
+      { t: 'cell', h: 'סיור בעיר', intro: 'לחצו על כל חלק בתא. גלו את כל 7 החלקים. שלושה מהם מופיעים רק בתא צמחי.' },
       { t: 'info', h: 'תא צמחי מול תא של בעל חיים', body: '<div class="compare"><div><h3>🐾 תא של בעל חיים</h3><ul><li>קרום התא</li><li>ציטופלזמה</li><li>גרעין</li><li>מיטוכונדריה</li></ul></div><div class="pl"><h3>🌱 תא צמחי</h3><ul><li>כל מה שבצד השני, וגם:</li><li><b>דופן התא</b></li><li><b>כלורופלסטים</b></li><li><b>חלולית גדולה</b></li></ul></div></div>', tip: '<span>תא צמחי = <b>קופסה</b> (דופן) <b>ירוקה</b> (כלורופלסט) עם <b>בקבוק מים</b> בפנים (חלולית).</span>' },
       { t: 'quiz', q: 'אני תחנת הכוח של התא. אני מפיק אנרגיה מסוכר וחמצן. מי אני?', opts: ['מיטוכונדריה', 'גרעין', 'קרום התא', 'חלולית'], a: 0, ex: 'מיטוכונדריה = תחנת כוח ⚡. התהליך נקרא נשימה תאית.' },
       { t: 'quiz', q: 'אני ראש העיר. אני שומר את ה-DNA ומנהל את כל מה שקורה בתא. מי אני?', opts: ['גרעין', 'ציטופלזמה', 'קרום התא', 'כלורופלסט'], a: 0, ex: 'הגרעין = העירייה 🏛️. בתוכו נמצא ספר ההוראות (DNA).' },
@@ -644,7 +573,7 @@ const MISSIONS = [
         { icon: '🛣️', name: 'ציטופלזמה', a: 1, ex: 'כל תא מלא בציטופלזמה.' },
         { icon: '⚡', name: 'מיטוכונדריה', a: 1, ex: 'גם צמח צריך אנרגיה! לכן יש לו מיטוכונדריה.' },
         { icon: '🧱', name: 'דופן התא', a: 0, ex: 'הדופן שייכת לצמח. בגללה התא שלו מרובע.' },
-        { icon: '☀️', name: 'כלורופלסט', a: 0, ex: 'רק צמחים עושים פוטוסינתזה, ולכן רק להם יש כלורופלסט.' },
+        { icon: '☀️', name: 'כלורופלסט', a: 0, ex: 'תא של בעל חיים לא עושה פוטוסינתזה, ולכן אין לו כלורופלסט.' },
         { icon: '💧', name: 'חלולית גדולה', a: 0, ex: 'החלולית הגדולה והמרכזית נמצאת רק בצמח.' }
       ] },
       { t: 'quiz', q: 'איזה אברון מכיל כלורופיל?', opts: ['כלורופלסט', 'גרעין', 'חלולית', 'מיטוכונדריה'], a: 0, ex: 'בכלורופלסט יש <b>כלורופיל</b>, ושם מתרחשת הפוטוסינתזה.' },
@@ -665,7 +594,7 @@ const MISSIONS = [
         { name: 'נוקלאוטיד', an: 'כמו אות אחת', art: ART.nucleotide, text: '<b>יחידת הבניין</b> הקטנה והבסיסית ביותר של ה-DNA.' }
       ] },
       { t: 'info', art: ART.nucleotide, h: 'נוקלאוטיד', body: DEF('<b>נוקלאוטיד</b> הוא יחידת הבנייה של ה-DNA. ה-DNA בנוי ממיליוני נוקלאוטידים.') + '<p>לכל נוקלאוטיד יש <b>3 חלקים</b>:</p><p>1. <b>סוכר</b><br>2. <b>זרחה</b> (פוספט)<br>3. <b>בסיס חנקני</b>: אחד מ-4 סוגים, A, T, C או G</p>' + CMP('כמו לבנת לגו: הרבה לבנים קטנות בונות מבנה גדול.'), tip: '<span>נוקלאוטיד = <b>ס</b>וכר, <b>ז</b>רחה, <b>ב</b>סיס. לזכירה: "<b>ס</b>בא <b>ז</b>וכר <b>ב</b>סיסים".</span>' },
-      { t: 'order', h: 'סדר מהגדול לקטן', items: ['תא', 'גרעין', 'כרומוזום', 'גן', 'נוקלאוטיד'] },
+      { t: 'order', h: 'סדרו מהגדול לקטן', items: ['תא', 'גרעין', 'כרומוזום', 'גן', 'נוקלאוטיד'] },
       { t: 'quiz', q: 'כמה כרומוזומים יש בתא בגוף של אדם?', opts: ['46', '23', '2', '100'], a: 0, ex: 'בכל תא גוף של אדם יש <b>46</b> כרומוזומים.' },
       { t: 'quiz', q: 'מה זה גן?', opts: ['קטע ב-DNA עם הוראה לתכונה אחת', 'תא שלם', 'אברון שמייצר אנרגיה', 'נוזל בתוך התא'], a: 0, ex: 'גן = מתכון אחד 📄 בתוך הספר הגדול (הכרומוזום).' },
       { t: 'quiz', q: 'איפה נמצאים הכרומוזומים בתא?', opts: ['בגרעין', 'במיטוכונדריה', 'בדופן התא', 'בחלולית'], a: 0, ex: 'הכרומוזומים נמצאים בגרעין, בספרייה של התא 📚.' }
@@ -695,11 +624,11 @@ const MISSIONS = [
     ]
   },
   {
-    id: 'review', num: 5, color: '--amber', title: 'חזרה לבוחן', sub: 'מבחן לדוגמה: אותו סוג שאלות כמו בבוחן, עם הסבר אחרי כל תשובה.', mins: 15,
-    recap: ['ריבוזום בונה חלבונים. תגובה לגירויים היא מאפיין חיים.', 'בדנ"א A מול T, ו-C מול G. האות U נמצאת רק ב-RNA.', 'מ-DNA לתכונה: DNA ← RNA ← ריבוזום ← חלבון ← תכונה. גובה ומשקל הם תורשתיים, אבל מושפעים גם מהסביבה.'],
+    id: 'review', num: 5, color: '--amber', title: 'חזרה על הכול', sub: 'שאלות מכל הנושאים, עם הסבר אחרי כל תשובה.', mins: 15,
+    recap: ['ריבוזום בונה חלבונים. תגובה לגירויים היא מאפיין חיים.', 'בדנ"א A מול T, ו-C מול G. האות U נמצאת רק ב-RNA.', 'מ-DNA לתכונה: DNA ‏← RNA ← ריבוזום ← חלבון ← תכונה. גובה ומשקל הם תורשתיים, אבל מושפעים גם מהסביבה.'],
     slides: [
-      { t: 'info', h: 'מה עוד יש בבוחן?', body: '<p>במבחן לדוגמה יש כמה דברים שלא היו בסיכום. כדאי לדעת אותם:</p>' + DEF('<b>ריבוזום</b> הוא אברון קטן שבונה חלבונים. יש ריבוזומים גם בתא צמחי וגם בתא של בעל חיים.') + DEF('<b>תגובה לגירויים</b> היא גם מאפיין חיים: יצור חי קולט שינוי בסביבה ומגיב אליו.') + EX('יד נרתעת מסיר חם. צמח פונה לכיוון האור.') + DEF('ה-DNA בנוי מ-<b>4 סוגים של נוקלאוטידים</b>: A, T, C, G. בסולם ה-DNA, <b>A</b> תמיד מול <b>T</b>, ו-<b>C</b> תמיד מול <b>G</b>. האות <b>U</b> לא נמצאת ב-DNA, רק ב-RNA.'), tip: '<span>A מול T, ו-C מול G. האותיות A ו-T עשויות מקווים ישרים, C ו-G עגולות: ישר עם ישר, עגול עם עגול.</span>' },
-      { t: 'info', h: 'מ-DNA לתכונה', body: '<p>איך הוראה שכתובה ב-DNA הופכת לתכונה, למשל צבע עיניים? 5 שלבים, לפי הסדר:</p><p>1. ה-<b>DNA</b> בגרעין מכיל הוראות לבניית חלבון מסוים.<br>2. מולקולת <b>RNA</b> מעתיקה את ההוראות (תעתיק), ויוצאת לציטופלזמה.<br>3. ה-RNA מגיע אל ה<b>ריבוזום</b>.<br>4. הריבוזום מתרגם את ההוראות (קודונים) ל<b>חומצות אמיניות</b>, ובונה חלבון.<br>5. ה<b>חלבון</b> פועל בגוף וגורם לתכונה.</p>' + CMP('כמו מתכון בספרייה: מעתיקים את המתכון לדף (RNA), לוקחים אותו למטבח (ריבוזום), מבשלים (חלבון), ומקבלים עוגה (תכונה).'), tip: '<span><b>DNA ← RNA ← ריבוזום ← חלבון ← תכונה</b></span>' },
+      { t: 'info', h: 'עוד שלושה דברים שכדאי לדעת', body: '' + DEF('<b>ריבוזום</b> הוא אברון קטן שבונה חלבונים. יש ריבוזומים גם בתא צמחי וגם בתא של בעל חיים.') + DEF('<b>תגובה לגירויים</b> היא גם מאפיין חיים: יצור חי קולט שינוי בסביבה ומגיב אליו.') + EX('יד נרתעת מסיר חם. צמח פונה לכיוון האור.') + DEF('ה-DNA בנוי מ-<b>4 סוגים של נוקלאוטידים</b>: A, T, C, G. בסולם ה-DNA, <b>A</b> תמיד מול <b>T</b>, ו-<b>C</b> תמיד מול <b>G</b>. האות <b>U</b> לא נמצאת ב-DNA, רק ב-RNA.'), tip: '<span>A מול T, ו-C מול G. האותיות A ו-T עשויות מקווים ישרים, C ו-G עגולות: ישר עם ישר, עגול עם עגול.</span>' },
+      { t: 'info', h: 'מ-DNA לתכונה', body: '<p>איך הוראה שכתובה ב-DNA הופכת לתכונה, למשל צבע עיניים? 5 שלבים, לפי הסדר:</p><p>1. ה-<b>DNA</b> בגרעין מכיל הוראות לבניית חלבון מסוים.<br>2. מולקולת <b>RNA</b> מעתיקה את ההוראות (תעתיק), ויוצאת לציטופלזמה.<br>3. ה-RNA מגיע אל ה<b>ריבוזום</b>.<br>4. הריבוזום מתרגם את ההוראות (קודונים) ל<b>חומצות אמיניות</b>, ובונה חלבון.<br>5. ה<b>חלבון</b> פועל בגוף וגורם לתכונה.</p>' + CMP('כמו מתכון בספרייה: מעתיקים את המתכון לדף (RNA), לוקחים אותו למטבח (ריבוזום), מבשלים (חלבון), ומקבלים עוגה (תכונה).'), tip: '<span><b>DNA ‏← RNA ← ריבוזום ← חלבון ← תכונה</b></span>' },
       { t: 'quiz', q: 'איזה אברון מכיל את החומר התורשתי של התא?', opts: ['גרעין התא', 'ציטופלזמה', 'מיטוכונדריה', 'ריבוזום'], a: 0, ex: 'החומר התורשתי (DNA) נמצא בגרעין.' },
       { t: 'quiz', q: 'מה התפקיד של קרום התא?', opts: ['שולט במעבר חומרים אל התא וממנו', 'מייצר אנרגיה לתא', 'מאחסן את החומר התורשתי', 'מבצע פוטוסינתזה'], a: 0, ex: 'הקרום הוא מעטפת בררנית: הוא בוחר מה נכנס ומה יוצא.' },
       { t: 'quiz', q: 'איזה אברון אחראי על הפקת אנרגיה בתא?', opts: ['מיטוכונדריה', 'כלורופלסט', 'ריאות', 'דופן התא'], a: 0, ex: 'במיטוכונדריה מתבצעת הנשימה התאית. ריאות הן איבר בגוף, לא אברון בתא.' },
@@ -716,21 +645,21 @@ const MISSIONS = [
       { t: 'quiz', q: 'נכון או לא נכון: בדנ"א, מול A יהיה U.', opts: ['נכון', 'לא נכון'], a: 1, ex: 'לא נכון. בדנ"א, מול A יהיה T. האות U נמצאת רק ב-RNA.' },
       { t: 'quiz', q: 'נכון או לא נכון: חלק ממאפייני החיים הם רבייה, נשימה, גדילה והתפתחות.', opts: ['נכון', 'לא נכון'], a: 0, ex: 'נכון. כל אלה מאפייני חיים.' },
       { t: 'quiz', q: 'נכון או לא נכון: צמחים אינם יצורים חיים, כי הם אינם נעים ממקום למקום.', opts: ['נכון', 'לא נכון'], a: 1, ex: 'לא נכון. צמחים חיים: הם זזים בכוחות עצמם (פונים לאור), ומקיימים את כל מאפייני החיים.' },
-      { t: 'info', h: 'תורשתית שמושפעת מהסביבה', body: DEF('יש תכונות <b>תורשתיות שמושפעות גם מהסביבה</b>: הגנים קובעים את הבסיס, אבל הסביבה משנה אותן.') + EX('גובה: תלוי בגנים וגם בתזונה. משקל: תלוי בגנים וגם באוכל ובפעילות גופנית.') + '<p>במבחן: על תכונה כזו מסמנים <b>תורשתית</b>, ומוסיפים נימוק שהיא מושפעת גם מהסביבה.</p>' },
+      { t: 'info', h: 'תורשתית שמושפעת מהסביבה', body: DEF('יש תכונות <b>תורשתיות שמושפעות גם מהסביבה</b>: הגנים קובעים את הבסיס, אבל הסביבה משנה אותן.') + EX('גובה: תלוי בגנים וגם בתזונה. משקל: תלוי בגנים וגם באוכל ובפעילות גופנית.') + '<p>כשממיינים תכונה כזו, כותבים <b>תורשתית</b>, ומוסיפים שהיא מושפעת גם מהסביבה.</p>' },
       { t: 'binary', h: 'מיון תכונות', labels: ['תורשתית 🧬', 'נרכשת 🎓', 'תורשתית + מושפעת מהסביבה 🌱'], items: [
         { icon: '👩‍🦰', name: 'צבע שיער (טבעי)', a: 0, ex: 'צבע השיער הטבעי עובר בתורשה. שיער צבוע הוא כבר נרכש.' },
         { icon: '🩹', name: 'צלקת בברך', a: 1, ex: 'צלקת נוצרת מפציעה במהלך החיים, ולא עוברת לילדים.' },
         { icon: '🤍', name: 'לבקנות', a: 0, ex: 'לבקנות היא תכונה תורשתית: הגוף לא מייצר צבען (פיגמנט) בעור, בשיער ובעיניים.' },
         { icon: '🗣️', name: 'ידיעת השפה העברית', a: 1, ex: 'שפה לומדים במהלך החיים.' },
         { icon: '👂', name: 'צורת תנוך האוזן', a: 0, ex: 'צורת תנוך האוזן עוברת בתורשה מההורים.' },
-        { icon: '⚖️', name: 'משקל', a: 2, ex: 'הגנים משפיעים, אבל גם האוכל והפעילות הגופנית. במבחן: תורשתית, עם נימוק.' },
-        { icon: '📏', name: 'גובה', a: 2, ex: 'הגנים קובעים את הבסיס, אבל גם התזונה משפיעה. במבחן: תורשתית, עם נימוק.' },
+        { icon: '⚖️', name: 'משקל', a: 2, ex: 'הגנים משפיעים, אבל גם האוכל והפעילות הגופנית.' },
+        { icon: '📏', name: 'גובה', a: 2, ex: 'הגנים קובעים את הבסיס, אבל גם התזונה משפיעה.' },
         { icon: '🚲', name: 'רכיבה על אופניים', a: 1, ex: 'מיומנות שלומדים ומתרגלים.' },
         { icon: '😊', name: 'גומת חן בלחי', a: 0, ex: 'גומת חן עוברת בתורשה מההורים.' },
         { icon: '☀️', name: 'שיזוף העור אחרי שהייה בשמש', a: 1, ex: 'השיזוף נוצר מהשמש, כלומר מהסביבה. הוא לא עובר לילדים.' }
       ] },
-      { t: 'order', h: 'מ-DNA לתכונה: סדר את השלבים', intro: 'לחץ על השלבים לפי הסדר, מהראשון לאחרון.', done: 'DNA ← RNA ← ריבוזום ← חלבון ← תכונה.', hint: 'לא זה. איפה נמצאות ההוראות בהתחלה, ולאן הן עוברות אחר כך?', items: ['DNA בגרעין מכיל הוראות לחלבון', 'RNA מעתיק ויוצא לציטופלזמה', 'RNA מגיע לריבוזום', 'ריבוזום מתרגם לחומצות אמיניות', 'החלבון פועל וגורם לתכונה'] },
-      { t: 'order', h: 'סדר מהגדול לקטן', done: 'תא ← גרעין ← כרומוזום ← מולקולת DNA ← נוקלאוטיד.', items: ['תא', 'גרעין', 'כרומוזום', 'מולקולת DNA', 'נוקלאוטיד'] }
+      { t: 'order', h: 'מ-DNA לתכונה: סדרו את השלבים', intro: 'לחצו על השלבים לפי הסדר, מהראשון לאחרון.', done: 'DNA ‏← RNA ← ריבוזום ← חלבון ← תכונה.', hint: 'לא זה. איפה נמצאות ההוראות בהתחלה, ולאן הן עוברות אחר כך?', items: ['DNA בגרעין מכיל הוראות לחלבון', 'RNA מעתיק ויוצא לציטופלזמה', 'RNA מגיע לריבוזום', 'ריבוזום מתרגם לחומצות אמיניות', 'החלבון פועל וגורם לתכונה'] },
+      { t: 'order', h: 'סדרו מהגדול לקטן', done: 'תא ← גרעין ← כרומוזום ← מולקולת DNA ← נוקלאוטיד.', items: ['תא', 'גרעין', 'כרומוזום', 'מולקולת DNA', 'נוקלאוטיד'] }
     ]
   }
 ];
@@ -766,49 +695,6 @@ const BANK = [
   { q: 'למה תכונה נרכשת לא עוברת לילדים?', opts: ['כי היא לא כתובה בגנים', 'כי היא חלשה מדי', 'כי רק אבא מעביר תכונות', 'כי היא נמצאת רק בעור'], a: 0, ex: 'רק מה שכתוב ב-DNA עובר בתורשה.' },
 ];
 
-// Questions and answers from the sample exam pages (step 07).
-const QA = [
-  { part: 'חלק א: שאלות רב-ברירה', note: 'סמנו תשובה נכונה אחת בלבד בכל סעיף.', items: [
-    { q: 'איזה אברון מכיל את החומר התורשתי של התא?', opts: ['ציטופלזמה', 'מיטוכונדריה', 'גרעין התא', 'ריבוזום'], a: 'ג. גרעין התא', why: 'החומר התורשתי (DNA) נמצא בגרעין.' },
-    { q: 'מהו תפקידו של קרום התא?', opts: ['שולט במעבר חומרים אל התא וממנו', 'מייצר אנרגיה לתא', 'מאחסן את החומר התורשתי', 'מבצע פוטוסינתזה'], a: 'א. שולט במעבר חומרים אל התא וממנו', why: 'הקרום הוא מעטפת בררנית: הוא בוחר מה נכנס ומה יוצא.' },
-    { q: 'איזה אברון אחראי על הפקת אנרגיה בתא?', opts: ['כלורופלסט', 'מיטוכונדריה', 'ריאות', 'דופן התא'], a: 'ב. מיטוכונדריה', why: 'במיטוכונדריה מתבצעת הנשימה התאית. ריאות הן איבר בגוף, לא אברון בתא.' },
-    { q: 'מהו תפקידו של הכלורופלסט?', opts: ['הגנה על התא', 'בניית חלבונים', 'אחסון החומר התורשתי', 'ביצוע פוטוסינתזה'], a: 'ד. ביצוע פוטוסינתזה', why: 'בכלורופלסט יש כלורופיל, ושם הצמח מייצר מזון מאור השמש.' },
-    { q: 'איזה אברון קיים בתא צמח ואינו קיים בתא בעל חיים?', opts: ['קרום התא', 'מיטוכונדריה', 'דופן תא', 'גרעין'], a: 'ג. דופן תא', why: 'קרום, מיטוכונדריה וגרעין יש בשני סוגי התאים. דופן יש רק בצמח.' },
-    { q: 'איך נקרא החומר דמוי הג׳לי שממלא את התא, ומקבע את האברונים במקומם?', opts: ['ציטופלזמה', 'גרעין', 'מיטוכונדריה', 'ריבוזום'], a: 'א. ציטופלזמה', why: 'הציטופלזמה היא נוזל ג׳לטיני שממלא את רוב נפח התא, והאברונים נמצאים בתוכו.' },
-    { q: 'איזה אברון אחראי על בניית חלבונים בתא?', opts: ['מיטוכונדריה', 'גרעין', 'כלורופלסט', 'ריבוזום'], a: 'ד. ריבוזום', why: 'הריבוזום בונה חלבונים לפי ההוראות שמגיעות מה-DNA.' },
-    { q: 'מהו המשפט הנכון לגבי תא מצמח התירס ותא מרקמת שריר?', opts: ['לשניהם יש מיטוכונדריה וחלולית', 'התאים הללו זהים לחלוטין', 'לשניהם יש ריבוזומים, אך רק לאחד מהם יש דופן תא', 'לשניהם יש קרום תא ודופן תא'], a: 'ג. לשניהם יש ריבוזומים, אך רק לאחד מהם יש דופן תא', why: 'ריבוזומים יש בכל התאים. דופן תא יש רק לתא הצמח (תירס), לא לתא השריר. חלולית גדולה יש רק בצמח, ולכן א לא נכונה.' }
-  ] },
-  { part: 'חלק ב: נכון / לא נכון', note: 'הקיפו את התשובה הנכונה. אם המשפט אינו נכון, צריך להסביר. כאן ההסבר כבר כתוב.', items: [
-    { q: 'תכונה תורשתית עוברת מההורים לצאצאים דרך החומר התורשתי.', a: 'נכון', why: 'החומר התורשתי הוא ה-DNA, והתכונות התורשתיות כתובות בגנים.' },
-    { q: 'יצור חי מגיב לגירויים מהסביבה.', a: 'נכון', why: 'תגובה לגירויים היא מאפיין חיים. למשל, יד נרתעת מסיר חם, וצמח פונה לאור.' },
-    { q: 'כל היצורים החיים מורכבים מתא אחד בלבד.', a: 'לא נכון', why: 'נימוק: יש יצורים חד-תאיים (כמו חיידק), ויש יצורים רב-תאיים (כמו אדם ועץ).' },
-    { q: 'בתא של בעל חיים יש דופן תא.', a: 'לא נכון', why: 'נימוק: דופן תא יש רק בתא צמחי. בתא של בעל חיים יש רק קרום תא.' },
-    { q: 'הדנ"א בנוי מארבעה סוגים של נוקלאוטידים.', a: 'נכון', why: 'ארבעת הסוגים נבדלים בבסיס החנקני: A, T, C, G.' },
-    { q: 'בדנ"א מול A יהיה U.', a: 'לא נכון', why: 'נימוק: בדנ"א מול A יהיה T (ומול C יהיה G). האות U נמצאת רק ב-RNA.' },
-    { q: 'חלק ממאפייני החיים הם רבייה, נשימה, גדילה והתפתחות.', a: 'נכון', why: 'כל אלה מאפייני חיים.' },
-    { q: 'צמחים אינם יצורים חיים, כי הם אינם נעים ממקום למקום.', a: 'לא נכון', why: 'נימוק: צמחים הם יצורים חיים. הם מקיימים את כל מאפייני החיים, וגם זזים בכוחות עצמם: פונים לאור, ופרחים נפתחים ונסגרים.' }
-  ] },
-  { part: 'חלק ג: מיון תכונות', note: 'סמנו X בעמודה המתאימה: תורשתית או נרכשת. אם התכונה תורשתית ומושפעת מהסביבה, מוסיפים הסבר.', items: [
-    { q: 'צבע שיער', a: 'תורשתית', why: 'צבע השיער הטבעי עובר בתורשה.' },
-    { q: 'צלקת בברך', a: 'נרכשת', why: 'נוצרה מפציעה במהלך החיים.' },
-    { q: 'לבקנות', a: 'תורשתית', why: 'הגוף לא מייצר צבען (פיגמנט). זה כתוב בגנים.' },
-    { q: 'ידיעת השפה בעברית', a: 'נרכשת', why: 'שפה לומדים במהלך החיים.' },
-    { q: 'צורת תנוך האוזן', a: 'תורשתית', why: 'עוברת מההורים.' },
-    { q: 'משקל', a: 'תורשתית, ומושפעת מהסביבה', why: 'מסמנים "תורשתית" ומוסיפים נימוק.' },
-    { q: 'גובה', a: 'תורשתית, ומושפעת מהסביבה', why: 'מסמנים "תורשתית" ומוסיפים נימוק.' },
-    { q: 'רכיבה על אופניים', a: 'נרכשת', why: 'מיומנות שלומדים ומתרגלים.' },
-    { q: 'גומת חן בלחי', a: 'תורשתית', why: 'עוברת מההורים.' },
-    { q: 'שיזוף העור לאחר שהייה בשמש', a: 'נרכשת', why: 'נוצר בגלל השמש, כלומר בגלל הסביבה.' },
-    { q: 'נימוק (לכתוב בשורות של הנימוק)', a: 'משקל וגובה הם תכונות תורשתיות שמושפעות גם מהסביבה.', why: 'הגנים קובעים את הבסיס, אבל גם התזונה והפעילות הגופנית משפיעות על הגובה ועל המשקל.' }
-  ] },
-  { part: 'חלק ד: מדנ"א לתכונה', note: 'סדרו את המשפטים לפי סדר ההתרחשות. (בדף כתוב "שישה משפטים", אבל מופיעים חמישה.)', items: [
-    { q: 'סדרו את המשפטים מהראשון לאחרון:', opts: ['החלבון פועל בגוף וגורם לביטוי התכונה, לדוגמה צבע עיניים.', 'הדנ"א בגרעין מכיל הוראות לבניית חלבון מסוים.', 'הריבוזום מתרגם קודונים לחומצות אמיניות.', 'מולקולת RNA מבצעת תעתיק מהדנ"א ויוצאת אל הציטופלזמה.', 'מולקולת ה-RNA מגיעה אל הריבוזום.'], a: 'ב, ד, ה, ג, א', why: 'ב: ההוראות בדנ"א. ד: ה-RNA מעתיק ויוצא מהגרעין. ה: ה-RNA מגיע לריבוזום. ג: הריבוזום בונה את החלבון מחומצות אמיניות. א: החלבון גורם לתכונה. לזכירה: DNA ← RNA ← ריבוזום ← חלבון ← תכונה.' }
-  ] },
-  { part: 'חלק ה: סדרי גודל במבנה הדנ"א', note: 'סדרו את המושגים מהגדול אל הקטן.', items: [
-    { q: 'סדרו מהגדול לקטן:', opts: ['נוקלאוטיד', 'גרעין', 'תא', 'כרומוזום', 'מולקולת דנ"א'], a: 'ג, ב, ד, ה, א', why: 'תא ← גרעין ← כרומוזום ← מולקולת דנ"א ← נוקלאוטיד.' }
-  ] }
-];
-
 const CARDS = [
   { f: '7 מאפייני החיים', b: 'רבייה, הזנה, מבנה תאי, גדילה והתפתחות, הפרשה, נשימה תאית, תנועה עצמית.<br><small>לזכירה: מסי אוכל, נושם, מזיע, גדל, יש לו ילדים, רץ, וכולו תאים.</small>' },
   { f: 'נשימה תאית', b: 'תהליך כימי בתאים (במיטוכונדריה) שבו מופקת אנרגיה מחומרי מזון.<br><small>דוגמה: בריצה נושמים מהר, כדי שהתאים יקבלו חמצן.</small>' },
@@ -839,48 +725,32 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act="home"]'); if (a) { renderHome(); return; }
   const g = e.target.closest('[data-go]'); if (!g) return;
   const [v, arg] = g.dataset.go.split(':');
-  if (v === 'mission') startMission(arg); else if (v === 'boss') startBoss(); else if (v === 'cards') startCards(); else if (v === 'plan') renderPlan(); else if (v === 'qa') renderQA();
+  if (v === 'mission') startMission(arg); else if (v === 'boss') startBoss(); else if (v === 'cards') startCards(); 
 });
 function toTop() { window.scrollTo({ top: 0 }); }
-function starsHTML(n) { return '<span class="stars">' + [1, 2, 3].map(k => `<span class="${k <= (n || 0) ? 'on' : ''}">★</span>`).join('') + '</span>'; }
+const doneHTML = n => n ? '<span class="done">✓ סיימתי</span>' : '<span></span>';
 
 /* ---------- home ---------- */
-function daysLeft() {
-  const now = new Date(); const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((new Date(2026, 9, 19) - t0) / 864e5);
-}
 function renderHome() {
   toTop(); M = null; hush(); READ = '';
-  const d = daysLeft();
-  const countTxt = d > 1 ? `<span class="cnum">${d}</span><span>ימים לבוחן<br><small>יום שני, 19.10</small></span>`
-    : d === 1 ? `<span class="cnum">1</span><span>הבוחן מחר!<br><small>יום שני, 19.10</small></span>`
-    : d === 0 ? `<span class="cnum">0</span><span>הבוחן היום<br><small>בהצלחה</small></span>`
-    : `<span class="cnum">✓</span><span>הבוחן עבר<br><small>אפשר להמשיך לתרגל</small></span>`;
   const next = MISSIONS.find(m => !S.stars[m.id]);
-  const cta = next ? `<button class="btn primary big" data-go="mission:${next.id}">${S.xp ? 'להמשיך' : 'להתחיל'}: משימה ${next.num} ←</button>`
-    : `<button class="btn primary big" data-go="boss">למבחן הסיכום ←</button>`;
   app.innerHTML = `
   <section class="hero">
-    <div class="count">${countTxt}</div>
     <h1>מסע אל תוך התא</h1>
-    <p>4 משימות קצרות, חזרה לפי מבחן לדוגמה, ובסוף מבחן סיכום על כל החומר. כל משימה לוקחת בערך 10 דקות. כל תשובה נכונה נותנת נקודות (XP), והנקודות מעלות אותך ברמה. כל רמה נקראת על שם חלק בגוף, מהקטן לגדול: נוקלאוטיד, גן, כרומוזום, גרעין, תא, רקמה, איבר, ובסוף אלוף המדעים.</p>
-    <div class="btns" style="justify-content:flex-start"><button class="btn primary big" data-go="qa">שאלות ותשובות מהמבחן לדוגמה ←</button><button class="btn big" data-go="mission:review">חזרה לבוחן כמשחק ←</button>${cta.replace('btn primary big', 'btn big')}</div>
+    <p>4 משימות קצרות, חזרה, ותרגול מסכם. כל משימה לוקחת בערך 10 דקות. אפשר לעצור בכל רגע ולהמשיך אחר כך.</p>
+    <button class="btn primary big" data-go="${next ? 'mission:' + next.id : 'boss'}">${next ? (next.num > 1 ? 'להמשיך' : 'להתחיל') + ': ' + next.title : 'לתרגול המסכם'} ←</button>
   </section>
-  <h2 class="sec-h">המפה</h2>
+  <h2 class="sec-h">כל המשימות</h2>
   <div class="missions">
     ${MISSIONS.map(m => `<button class="mcard" style="--mc:var(${m.color})" data-go="mission:${m.id}">
-      <span class="tag">משימה ${m.num}</span><h3>${m.title}</h3><p>${m.sub}</p><span class="num" aria-hidden="true">0${m.num}</span>
-      <span class="meta"><span>~${m.mins} דקות</span>${starsHTML(S.stars[m.id])}</span></button>`).join('')}
+      <span class="tag">משימה ${m.num}</span><h3>${m.title}</h3><p>${m.sub}</p>
+      <span class="meta"><span>בערך ${m.mins} דקות</span>${doneHTML(S.stars[m.id])}</span></button>`).join('')}
     <button class="mcard" style="--mc:var(--pink)" data-go="boss">
-      <span class="tag">שלב אחרון</span><h3>מבחן סיכום</h3><p>12 שאלות מכל החומר. יש לך 3 לבבות, וכל טעות מורידה לב.</p><span class="num" aria-hidden="true">06</span>
-      <span class="meta"><span>~8 דקות</span>${starsHTML(S.stars.boss)}</span></button>
-    <button class="mcard" style="--mc:var(--sky)" data-go="qa">
-      <span class="tag">דף לימוד</span><h3>שאלות ותשובות</h3><p>כל השאלות מהמבחן לדוגמה, עם התשובות וההסברים.</p><span class="num" aria-hidden="true">07</span>
-      <span class="meta"><span>~10 דקות</span><span></span></span></button>
-  </div>
-  <div class="extras">
-    <button class="xcard" data-go="cards"><span><h3>שליפה מהירה</h3><p>${CARDS.length} כרטיסיות. מושלם ל-5 דקות לפני הבוחן.</p></span></button>
-    <button class="xcard" data-go="plan"><span><h3>התכנית עד הבוחן</h3><p>מה עושים בכל יום, עד יום שני.</p></span></button>
+      <span class="tag">תרגול</span><h3>תרגול מסכם</h3><p>12 שאלות מכל הנושאים, ובסוף סיכום: מה הולך טוב ועל מה להתמקד.</p>
+      <span class="meta"><span>בערך 8 דקות</span>${doneHTML(S.stars.boss)}</span></button>
+    <button class="mcard" style="--mc:var(--sky)" data-go="cards">
+      <span class="tag">תרגול</span><h3>כרטיסיות</h3><p>${CARDS.length} מושגים לחזרה מהירה.</p>
+      <span class="meta"><span>בערך 5 דקות</span><span></span></span></button>
   </div>`;
 }
 
@@ -888,8 +758,6 @@ function renderHome() {
 let M = null;
 function startMission(id) { M = { m: MISSIONS.find(x => x.id === id), i: 0, mistakes: 0, seen: new Set() }; renderSlide(); }
 function done() { if (M) M.seen.add(M.i); const n = $('#next'); if (n && n.disabled) { n.disabled = false; n.classList.add('pulse'); } }
-// XP only the first time a slide is completed, so going back and forth does not farm points
-function xp(n, el) { if (M && M.seen.has(M.i)) return; addXP(n, el); }
 function fb(el, ok, html) {
   const f = $('.fb', el); f.hidden = false; f.className = 'fb ' + (ok ? 'good' : 'bad'); f.innerHTML = `<strong>${ok ? 'נכון.' : 'לא מדויק.'}</strong>${html || ''}`;
   if (S.tts) speak((ok ? 'נכון. ' : 'לא מדויק. ') + (html || ''));
@@ -901,7 +769,7 @@ function renderSlide() {
   toTop();
   const { m, i } = M, sl = m.slides[i];
   app.innerHTML = `<section class="lesson" style="--mc:var(${m.color})">
-    <div class="lesson-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לדף הראשי</button>${sayBtn()}</span>
+    <div class="lesson-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לכל המשימות</button>${sayBtn()}</span>
       <div class="dots" aria-label="שלב ${i + 1} מתוך ${m.slides.length}">${m.slides.map((_, k) => `<span class="${k < i ? 'on' : k === i ? 'cur' : ''}"></span>`).join('')}</div></div>
     <div class="slide" id="slide"></div>
     <div class="lesson-nav">${i > 0 ? '<button class="btn" id="prev">→ הקודם</button>' : '<span></span>'}<button class="btn primary" id="next" disabled>${i === m.slides.length - 1 ? 'סיום משימה' : 'הבא ←'}</button></div>
@@ -930,10 +798,10 @@ function rQuiz(sl, el) {
     const k = +b.dataset.k;
     if (k === sl.a) {
       b.classList.add('right'); $$('.opt', el).forEach(x => x.disabled = true);
-      fb(el, true, sl.ex); sfx('good'); if (tries === 0) xp(10, b); done();
+      fb(el, true, sl.ex); sfx('good');  done();
     } else {
       tries++; miss(); b.classList.add('wrong'); b.disabled = true; sfx('bad');
-      fb(el, false, sl.hint || 'לא זה. נסה תשובה אחרת!');
+      fb(el, false, sl.hint || 'לא זה. אפשר לנסות תשובה אחרת.');
     }
   });
 }
@@ -942,17 +810,17 @@ function rReveal(sl, el) {
   const seen = new Set();
   el.innerHTML = `<h2>${sl.h}</h2><p style="margin:0">${sl.intro}</p>
     <div class="tiles">${sl.tiles.map((t, k) => `<button class="tile" data-k="${k}" aria-expanded="false">
-      <span class="tile-h"><span class="emo">${t.icon}</span><span class="nm">${t.nm}</span><span class="tg">פתח ▾</span></span>
+      <span class="tile-h"><span class="emo">${t.icon}</span><span class="nm">${t.nm}</span><span class="tg">לפתוח ▾</span></span>
       <span class="tile-b">${DEF(t.def)}${EX(t.ex)}</span></button>`).join('')}</div>
-    <div class="counter" id="cnt">פתחת 0 מתוך ${sl.tiles.length}</div>`;
+    <div class="counter" id="cnt">נפתחו 0 מתוך ${sl.tiles.length}</div>`;
   setRead(sl.h + '. ' + sl.intro);
   $$('.tile', el).forEach(b => b.onclick = () => {
     const open = b.classList.toggle('open'); sfx('flip');
-    b.setAttribute('aria-expanded', open); $('.tg', b).textContent = open ? 'סגור ▴' : 'פתח ▾';
+    b.setAttribute('aria-expanded', open); $('.tg', b).textContent = open ? 'לסגור ▴' : 'לפתוח ▾';
     const t = sl.tiles[+b.dataset.k];
     if (open) { READ = t.nm + '. הגדרה: ' + t.def + ' דוגמה: ' + t.ex; if (S.tts) speak(READ); }
-    if (!seen.has(b.dataset.k)) { seen.add(b.dataset.k); xp(2, b); }
-    $('#cnt').textContent = `פתחת ${seen.size} מתוך ${sl.tiles.length}` + (seen.size === sl.tiles.length ? ' ✓' : '');
+    if (!seen.has(b.dataset.k)) { seen.add(b.dataset.k); }
+    $('#cnt').textContent = `נפתחו ${seen.size} מתוך ${sl.tiles.length}` + (seen.size === sl.tiles.length ? ' ✓' : '');
     if (seen.size === sl.tiles.length) done();
   });
 }
@@ -960,7 +828,7 @@ function rReveal(sl, el) {
 function rBinary(sl, el) {
   const items = shuffle([...sl.items]); let j = 0;
   const draw = () => {
-    if (j >= items.length) { el.innerHTML = `<h2 style="text-align:center">סיימת את הסבב. המשך לשלב הבא.</h2>`; done(); return; }
+    if (j >= items.length) { el.innerHTML = `<h2 style="text-align:center">סיימנו את הסבב. ממשיכים לשלב הבא.</h2>`; done(); return; }
     const it = items[j];
     el.innerHTML = `<div class="qlabel">${sl.h} · ${j + 1} מתוך ${items.length}</div>
       <div class="big-item"><span class="emo">${it.icon}</span><span>${it.name}</span></div>
@@ -971,7 +839,7 @@ function rBinary(sl, el) {
     $$('.bin .opt', el).forEach(b => b.onclick = () => {
       if (answered) return; answered = true;
       const ok = +b.dataset.k === it.a;
-      if (ok) { b.classList.add('right'); sfx('good'); xp(5, b); }
+      if (ok) { b.classList.add('right'); sfx('good'); }
       else { b.classList.add('wrong'); $(`.bin .opt[data-k="${it.a}"]`, el).classList.add('right'); miss(); sfx('bad'); }
       $$('.bin .opt', el).forEach(x => x.disabled = true);
       fb(el, ok, it.ex);
@@ -988,8 +856,8 @@ function rCell(sl, el) {
       <div class="toggle" role="group" aria-label="סוג התא"><button class="on" data-mode="animal">🐾 תא של בעל חיים</button><button data-mode="plant">🌱 תא צמחי</button></div>
       ${CELL_SVG}
       <div class="chips">${ORG_ORDER.map(k => `<button class="chip" data-chip="${k}">${ORG[k].name}</button>`).join('')}</div>
-      <div class="info" id="orgInfo"><span class="empty">לחץ על חלק בתא או על אחד השמות.</span></div>
-      <div class="counter" id="cnt">גילית 0 מתוך ${ORG_ORDER.length}</div>
+      <div class="info" id="orgInfo"><span class="empty">לחצו על חלק בתא או על אחד השמות.</span></div>
+      <div class="counter" id="cnt">התגלו 0 מתוך ${ORG_ORDER.length}</div>
     </div>`;
   setRead(sl.h + '. ' + sl.intro);
   const svg = $('#cellsvg', el);
@@ -1005,8 +873,8 @@ function rCell(sl, el) {
       <span class="where ${o.plant ? 'plant' : ''}">${o.plant ? '🌱 רק בתא צמחי' : '🌱🐾 בשני סוגי התאים'}</span>`;
     READ = o.name + '. הגדרה: ' + o.fn + ' השוואה: בעיר שלנו, ' + o.city + '. ' + (o.plant ? 'נמצא רק בתא צמחי.' : 'נמצא בשני סוגי התאים.');
     if (S.tts) speak(READ);
-    if (!seen.has(k)) { seen.add(k); xp(3, $(`[data-chip="${k}"]`, el)); $(`[data-chip="${k}"]`, el).classList.add('seen'); sfx('good'); }
-    $('#cnt').textContent = `גילית ${seen.size} מתוך ${ORG_ORDER.length}` + (seen.size === ORG_ORDER.length ? ' ✓ סיירת בכל העיר!' : (seen.size >= 5 && !plant ? ' · נסה את התא הצמחי' : ''));
+    if (!seen.has(k)) { seen.add(k); $(`[data-chip="${k}"]`, el).classList.add('seen'); sfx('good'); }
+    $('#cnt').textContent = `התגלו ${seen.size} מתוך ${ORG_ORDER.length}` + (seen.size === ORG_ORDER.length ? ' ✓ כל העיר!' : (seen.size >= 5 && !plant ? ' · נסו את התא הצמחי' : ''));
     if (seen.size === ORG_ORDER.length) done();
   };
   svg.addEventListener('click', e => { const t = e.target.closest('[data-org]'); if (t) show(t.dataset.org); });
@@ -1020,10 +888,10 @@ function rZoom(sl, el) {
     el.innerHTML = `<h2>${sl.h}</h2>
       <div class="zoom-trail">${sl.levels.slice(0, k + 1).map((x, n) => `<span class="${n === k ? 'now' : ''}">${x.name}</span>`).join('<span>←</span>')}</div>
       <div class="zoom-stage"><h3 style="font-size:30px">${L.name}</h3>${L.art}<div style="width:100%">${DEF(L.text)}${L.ex ? EX(L.ex) : ''}${CMP(L.an)}</div></div>
-      <div class="row-next">${k < sl.levels.length - 1 ? `<button class="btn" id="zin">זום פנימה ←</button>` : '<span class="counter">✓ הגעת ליחידה הקטנה ביותר.</span>'}</div>`;
+      <div class="row-next">${k < sl.levels.length - 1 ? `<button class="btn" id="zin">זום פנימה ←</button>` : '<span class="counter">✓ זו היחידה הקטנה ביותר.</span>'}</div>`;
     setRead(L.name + '. הגדרה: ' + L.text + (L.ex ? ' דוגמה: ' + L.ex : '') + ' השוואה: ' + L.an + '.');
     const z = $('#zin', el); if (z) z.onclick = () => { k++; sfx('flip'); draw(); };
-    if (k === sl.levels.length - 1) { xp(10, $('.zoom-stage', el)); done(); }
+    if (k === sl.levels.length - 1) { done(); }
   };
   draw();
 }
@@ -1036,7 +904,7 @@ function rPair(sl, el) {
     <div class="strand" id="strand"></div>
     <div class="keys">${['A', 'T', 'C', 'G'].map(b => `<button class="bg-${b}" data-b="${b}">${b}</button>`).join('')}</div>
     <div class="fb" hidden></div>`;
-  setRead(sl.h + '. ' + sl.intro + ' זכור: A עם T, C עם G.');
+  setRead(sl.h + '. ' + sl.intro + ' לזכור: A עם T, C עם G.');
   const draw = () => {
     $('#strand').innerHTML = strand.map((b, n) => `<div class="pcol"><div class="base bg-${b}">${b}</div><div class="bond"></div>
       ${n < k ? `<div class="base bg-${P[b]}">${P[b]}</div>` : `<div class="base empty ${n === k ? 'cur' : ''}">?</div>`}</div>`).join('');
@@ -1046,7 +914,7 @@ function rPair(sl, el) {
     if (k >= strand.length) return;
     if (btn.dataset.b === P[strand[k]]) {
       k++; sfx('good'); draw();
-      if (k === strand.length) { fb(el, true, 'הסולם שלם! ישר עם ישר (A–T), עגול עם עגול (C–G).'); xp(firstTry ? 15 : 8, $('#strand')); done(); }
+      if (k === strand.length) { fb(el, true, 'הסולם שלם! ישר עם ישר (A–T), עגול עם עגול (C–G).'); done(); }
     } else {
       firstTry = false; miss(); sfx('bad');
       fb(el, false, `ל-${strand[k]} מתאים רק ${P[strand[k]]}. ${'AT'.includes(strand[k]) ? 'ישר עם ישר!' : 'עגול עם עגול!'}`);
@@ -1058,80 +926,77 @@ function rOrder(sl, el) {
   const correct = sl.items; let pool = shuffle([...correct]);
   while (pool.join() === correct.join()) pool = shuffle([...correct]);
   let k = 0, firstTry = true;
-  el.innerHTML = `<div class="qlabel">משחק סידור</div><h2>${sl.h}</h2><p style="margin:0">${sl.intro || 'לחץ על המילים לפי הסדר: קודם הכי גדול.'}</p>
+  el.innerHTML = `<div class="qlabel">משחק סידור</div><h2>${sl.h}</h2><p style="margin:0">${sl.intro || 'לחצו על המילים לפי הסדר: קודם הכי גדול.'}</p>
     <div class="order-ans">${correct.map((_, n) => `<span class="slot" data-n="${n}">${n + 1}</span>`).join('<span class="gt">←</span>')}</div>
     <div class="order-pool">${pool.map(x => `<button class="chip" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" hidden></div>`;
-  setRead(sl.h + '. ' + (sl.intro || 'לחץ על המילים לפי הסדר. קודם הכי גדול, ובסוף הכי קטן.'));
+  setRead(sl.h + '. ' + (sl.intro || 'לחצו על המילים לפי הסדר. קודם הכי גדול, ובסוף הכי קטן.'));
   $$('.order-pool .chip', el).forEach(c => c.onclick = () => {
     if (c.dataset.v === correct[k]) {
       const s = $(`.slot[data-n="${k}"]`, el); s.textContent = c.dataset.v; s.classList.add('full'); c.remove(); k++; sfx('good');
       $('.fb', el).hidden = true;
-      if (k === correct.length) { fb(el, true, sl.done || 'בית ← ספרייה ← ספר ← מתכון ← אות.'); xp(firstTry ? 15 : 8, $('.order-ans', el)); done(); }
+      if (k === correct.length) { fb(el, true, sl.done || 'בית ← ספרייה ← ספר ← מתכון ← אות.'); done(); }
     } else {
       firstTry = false; miss(); sfx('bad'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
-      fb(el, false, sl.hint || 'לא זה. מה הכי גדול מבין מה שנשאר? (חשוב על בית ← ספרייה ← ספר ← מתכון ← אות)');
+      fb(el, false, sl.hint || 'לא זה. מה הכי גדול מבין מה שנשאר? (חשבו על בית ← ספרייה ← ספר ← מתכון ← אות)');
     }
   });
 }
 
 function finishMission() {
   toTop();
-  const { m, mistakes } = M;
-  const stars = mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1;
-  const first = !S.stars[m.id];
-  S.stars[m.id] = Math.max(S.stars[m.id] || 0, stars); save();
-  const idx = MISSIONS.indexOf(m), nxt = MISSIONS[idx + 1];
+  const { m } = M;
+  S.stars[m.id] = 1; save();
+  const nxt = MISSIONS[MISSIONS.indexOf(m) + 1];
   app.innerHTML = `<section class="finish" style="--mc:var(${m.color})">
-    <div class="stars-big">${[1, 2, 3].map(k => `<span class="${k <= stars ? 'on' : ''}">★</span>`).join('')}</div>
-    <h2 style="font-size:34px">משימה ${m.num} הושלמה!</h2>
-    <p style="margin:0; color:var(--muted)">${stars === 3 ? 'מושלם! כמעט בלי טעויות.' : stars === 2 ? 'יפה מאוד! עוד סיבוב אחד ותגיע ל-3 כוכבים.' : 'סיימת, וזה מה שחשוב. נסה שוב מחר לעוד כוכבים.'}</p>
-    <div class="recap"><h3>מה לזכור</h3><ol>${m.recap.map(r => `<li>${r}</li>`).join('')}</ol></div>
-    <div class="btns">${nxt ? `<button class="btn primary" data-go="mission:${nxt.id}">למשימה ${nxt.num} ←</button>` : `<button class="btn primary" data-go="boss">למבחן הסיכום ←</button>`}
-      <button class="btn" data-act="home">🏠 לדף הראשי</button><button class="btn ghost" data-go="mission:${m.id}">לשחק שוב</button></div>
+    <h2 style="font-size:30px">✓ סיימנו את משימה ${m.num}</h2>
+    <div class="remember"><h3>מה לזכור</h3><ol>${m.recap.map(r => `<li>${r}</li>`).join('')}</ol></div>
+    <div class="btns"><button class="btn primary" data-go="${nxt ? 'mission:' + nxt.id : 'boss'}">${nxt ? 'למשימה ' + nxt.num : 'לתרגול המסכם'} ←</button>
+      <button class="btn" data-act="home">🏠 לכל המשימות</button><button class="btn" data-go="mission:${m.id}">שוב מההתחלה</button></div>
   </section>`;
   M = null;
   setRead('משימה ' + m.num + ' הושלמה! מה לזכור: ' + m.recap.join('. '));
-  addXP(first ? 50 : 20, $('.stars-big')); confetti(); sfx('level');
+  sfx('level');
 }
 
-/* ---------- boss ---------- */
+/* ---------- final practice: 3 questions from every topic, or only one topic ---------- */
 let B = null;
-function startBoss() { M = null; B = { qs: shuffle([...BANK]).slice(0, 12), i: 0, hearts: 3, right: 0 }; drawBoss(); }
+function startBoss(skill) {
+  M = null;
+  const of = s => shuffle(BANK.map((_, i) => i).filter(i => TRACK_DATA.items['q' + i].s === s));
+  B = { qs: skill ? of(skill) : shuffle(Object.keys(TRACK_DATA.skills).flatMap(s => of(s).slice(0, 3))), i: 0, right: 0, began: Date.now() };
+  drawBoss();
+}
 function drawBoss() {
   toTop();
-  if (B.hearts <= 0) return bossEnd(false);
-  if (B.i >= B.qs.length) return bossEnd(true);
-  const q = B.qs[B.i], order = q.opts.length > 2 ? shuffle(q.opts.map((_, k) => k)) : [0, 1];
+  if (B.i >= B.qs.length) return bossEnd();
+  const id = B.qs[B.i], q = BANK[id], order = q.opts.length > 2 ? shuffle(q.opts.map((_, k) => k)) : [0, 1];
   app.innerHTML = `<section class="lesson" style="--mc:var(--pink)">
-    <div class="boss-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לדף הראשי</button>${sayBtn()}</span><span class="hearts" aria-label="${B.hearts} לבבות">${'❤️'.repeat(B.hearts)}${'🖤'.repeat(3 - B.hearts)}</span></div>
+    <div class="boss-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לכל המשימות</button>${sayBtn()}</span></div>
     <div class="prog"><i style="width:${B.i / B.qs.length * 100}%"></i></div>
-    <div class="slide" id="slide"><div class="qlabel">מבחן סיכום · שאלה ${B.i + 1} מתוך ${B.qs.length}</div><h2>${q.q}</h2>
+    <div class="slide" id="slide"><div class="qlabel">שאלה ${B.i + 1} מתוך ${B.qs.length}</div><h2>${q.q}</h2>
       <div class="opts">${order.map(k => `<button class="opt" data-k="${k}">${q.opts[k]}</button>`).join('')}</div>
       <div class="fb" hidden></div><div class="row-next" hidden><button class="btn primary">הבא ←</button></div></div>
+    ${B.i ? '<button class="btn recap-end" id="stop">סיימתי להיום</button>' : ''}
   </section>`;
   const el = $('#slide');
+  if (B.i) $('#stop').onclick = () => { B.qs = B.qs.slice(0, B.i); drawBoss(); };
   setRead('שאלה ' + (B.i + 1) + '. ' + q.q + '. האפשרויות: ' + order.map(k => q.opts[k]).join('. '));
   $$('.opt', el).forEach(b => b.onclick = () => {
     const ok = +b.dataset.k === q.a;
     $$('.opt', el).forEach(x => x.disabled = true);
-    if (ok) { b.classList.add('right'); B.right++; sfx('good'); addXP(10, b); }
-    else { b.classList.add('wrong'); $(`.opt[data-k="${q.a}"]`, el).classList.add('right'); B.hearts--; sfx('bad'); }
+    if ($('#stop')) $('#stop').hidden = true;
+    window.Track && Track.answer('q' + id, ok);
+    if (ok) { b.classList.add('right'); B.right++; sfx('good'); }
+    else { b.classList.add('wrong'); $(`.opt[data-k="${q.a}"]`, el).classList.add('right'); sfx('bad'); }
     fb(el, ok, q.ex + (ok ? '' : ' (התשובה הנכונה מסומנת בירוק)'));
     const rn = $('.row-next', el); rn.hidden = false; const nb = $('button', rn); nb.focus(); nb.onclick = () => { B.i++; drawBoss(); };
   });
 }
-function bossEnd(win) {
-  if (win) {
-    S.stars.boss = Math.max(S.stars.boss || 0, B.hearts); save();
-    app.innerHTML = `<section class="finish"><div class="stars-big">${[1, 2, 3].map(k => `<span class="${k <= B.hearts ? 'on' : ''}">★</span>`).join('')}</div>
-      <h2 style="font-size:36px">עברת את מבחן הסיכום!</h2><p style="margin:0">ענית נכון על ${B.right} מתוך ${B.qs.length} שאלות. אתה מוכן לבוחן.</p>
-      <div class="btns"><button class="btn primary" data-go="cards">שליפה מהירה</button><button class="btn" data-act="home">🏠 לדף הראשי</button><button class="btn ghost" data-go="boss">עוד סיבוב</button></div></section>`;
-    addXP(100, $('.stars-big')); confetti(); setTimeout(confetti, 600); sfx('level');
-  } else {
-    app.innerHTML = `<section class="finish"><h2 style="font-size:32px">נגמרו הלבבות הפעם</h2>
-      <p style="margin:0; max-width:46ch">כל טעות כאן היא שאלה שלא תפספס בבוחן. ענית נכון על ${B.right} שאלות. בכל ניסיון השאלות מתחלפות, אז נסה שוב.</p>
-      <div class="btns"><button class="btn primary" data-go="boss">עוד ניסיון</button><button class="btn" data-go="cards">לחזור על הכרטיסיות</button><button class="btn ghost" data-act="home">🏠 לדף הראשי</button></div></section>`;
-  }
+function bossEnd() {
+  S.stars.boss = 1; save();
+  app.innerHTML = `<section class="finish"><h2 style="font-size:30px">סיימנו להיום</h2>
+    <div class="btns"><button class="btn primary" data-go="boss">עוד סיבוב</button><button class="btn" data-go="cards">כרטיסיות</button><button class="btn" data-act="home">🏠 לכל המשימות</button></div></section>`;
+  window.Recap && Recap.show($('.finish'), { title: 'תרגול מסכם', since: B.began, goSkill: startBoss });
 }
 
 /* ---------- flashcards ---------- */
@@ -1140,16 +1005,16 @@ function startCards() { M = null; C = { deck: shuffle([...CARDS]), known: 0 }; d
 function drawCard() {
   toTop();
   if (!C.deck.length) {
-    app.innerHTML = `<section class="finish"><h2 style="font-size:32px">עברת על כל הכרטיסיות</h2><p style="margin:0">ידעת את כולן. אתה מוכן לבוחן.</p>
-      <div class="btns"><button class="btn primary" data-go="cards">עוד סיבוב</button><button class="btn" data-act="home">🏠 לדף הראשי</button></div></section>`;
+    app.innerHTML = `<section class="finish"><h2 style="font-size:32px">עברנו על כל הכרטיסיות</h2><p style="margin:0">ידעתי את כולן.</p>
+      <div class="btns"><button class="btn primary" data-go="cards">עוד סיבוב</button><button class="btn" data-act="home">🏠 לכל המשימות</button></div></section>`;
     confetti(); sfx('level'); return;
   }
   const c = C.deck[0];
   app.innerHTML = `<section class="lesson" style="--mc:var(--teal)">
-    <div class="lesson-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לדף הראשי</button>${sayBtn()}</span><span class="counter">נשארו ${C.deck.length} · ידעת ${C.known}</span></div>
+    <div class="lesson-top"><span style="display:flex; gap:8px"><button class="homebtn" data-act="home">🏠 לכל המשימות</button>${sayBtn()}</span><span class="counter">נשארו ${C.deck.length} · ידעתי ${C.known}</span></div>
     <div style="display:grid; gap:14px; margin-top:8px">
-      <button class="fcard" id="fc" aria-label="הפוך כרטיס"><div class="tile-in">
-        <div class="face front"><span>${c.f}</span><small>מה אתה זוכר? לחץ להפוך</small></div>
+      <button class="fcard" id="fc" aria-label="להפוך את הכרטיס"><div class="tile-in">
+        <div class="face front"><span>${c.f}</span><small>מה זוכרים? לחצו להפוך</small></div>
         <div class="face back"><span>${c.b}</span></div></div></button>
       <div class="bin" id="fcb" style="visibility:hidden"><button class="opt" id="again" style="text-align:center">↺ עוד לא, שוב בהמשך</button><button class="opt" id="knew" style="text-align:center; border-color:var(--good)">✓ ידעתי!</button></div>
     </div></section>`;
@@ -1158,59 +1023,8 @@ function drawCard() {
     const open = $('#fc').classList.toggle('open'); $('#fcb').style.visibility = 'visible'; sfx('flip');
     READ = open ? c.b : c.f + '?'; if (S.tts) speak(READ);
   };
-  $('#knew').onclick = () => { C.deck.shift(); C.known++; addXP(2, $('#knew')); sfx('good'); drawCard(); };
+  $('#knew').onclick = () => { C.deck.shift(); C.known++; sfx('good'); drawCard(); };
   $('#again').onclick = () => { C.deck.push(C.deck.shift()); drawCard(); };
-}
-
-/* ---------- questions and answers (step 07) ---------- */
-function renderQA() {
-  toTop(); M = null; hush(); READ = '';
-  const L = 'אבגדה';
-  app.innerHTML = `<section class="qa">
-    <div class="lesson-top"><button class="homebtn" data-act="home">🏠 לדף הראשי</button><button class="ghost" id="qaToggle">הסתר תשובות (לתרגול)</button></div>
-    <h2 style="font-size:30px; margin-block:8px 4px">שאלות ותשובות</h2>
-    <p style="margin:0 0 6px; color:var(--muted)">כל השאלות מהמבחן לדוגמה, עם התשובה הנכונה והסבר קצר.</p>
-    <p style="margin:0 0 10px; color:var(--muted)">רוצה לבדוק את עצמך? לחץ על "הסתר תשובות", ענה בראש, ואז פתח כל תשובה.</p>
-    ${QA.map(sec => `<h3 class="qa-part">${sec.part}</h3>${sec.note ? `<p class="qa-note">${sec.note}</p>` : ''}
-      ${sec.items.map((it, n) => `<div class="qa-item">
-        <div class="qa-q"><b>${n + 1}.</b> ${it.q}</div>
-        ${it.opts ? `<ul class="qa-opts">${it.opts.map((o, k) => `<li><span>${L[k]}.</span> ${o}</li>`).join('')}</ul>` : ''}
-        <button class="ghost qa-show" hidden>הצג תשובה</button>
-        <div class="qa-ans"><b>תשובה: ${it.a}</b>${it.why ? `<span>${it.why}</span>` : ''}</div>
-      </div>`).join('')}`).join('')}
-    <div class="btns" style="margin-top:16px"><button class="btn primary" data-go="mission:review">לתרגל כמשחק ←</button><button class="btn" data-act="home">🏠 לדף הראשי</button></div>
-  </section>`;
-  let hide = false;
-  $('#qaToggle').onclick = () => {
-    hide = !hide;
-    $$('.qa-ans', app).forEach(a => a.hidden = hide);
-    $$('.qa-show', app).forEach(b => b.hidden = !hide);
-    $('#qaToggle').textContent = hide ? 'הצג את כל התשובות' : 'הסתר תשובות (לתרגול)';
-  };
-  $$('.qa-show', app).forEach(b => b.onclick = () => { b.hidden = true; b.nextElementSibling.hidden = false; });
-}
-
-/* ---------- plan ---------- */
-const PLAN = [
-  { id: 'd1', name: 'חמישי', date: '15.10', what: 'משימה 1: מאפייני חיים (10 דקות)' },
-  { id: 'd2', name: 'שישי', date: '16.10', what: 'משימה 2: מבנה התא ואברונים (15 דקות)' },
-  { id: 'd3', name: 'שבת', date: '17.10', what: 'משימה 3: מבנה ה-DNA (12 דקות). משימה 4: תכונות תורשתיות ונרכשות (8 דקות)' },
-  { id: 'd4', name: 'ראשון', date: '18.10', what: 'חזרה בכיתה. בערב: מבחן סיכום + שליפה מהירה (15 דקות)' },
-  { id: 'd5', name: 'שני', date: '19.10', what: 'בבוקר: משימה 5 (חזרה לבוחן), ואז הבוחן. בהצלחה.', test: true }
-];
-function renderPlan() {
-  toTop(); M = null;
-  app.innerHTML = `<section>
-    <div class="lesson-top"><button class="homebtn" data-act="home">🏠 לדף הראשי</button></div>
-    <h2 style="font-size:32px; margin-block:8px 6px">התכנית עד הבוחן</h2>
-    <p style="margin:0 0 16px; color:var(--muted)">מעט בכל יום עדיף על הרבה ביום אחד. סמן ✓ כשסיימת.</p>
-    <div class="days">${PLAN.map(d => `<label class="day ${d.test ? 'test' : ''} ${S.plan[d.id] ? 'checked' : ''}" for="${d.id}">
-      <input type="checkbox" id="${d.id}" ${S.plan[d.id] ? 'checked' : ''}><span class="dname">יום ${d.name} <small>${d.date}</small></span><span class="what">${d.what}</span></label>`).join('')}</div>
-  </section>`;
-  $$('.day input', app).forEach(cb => cb.onchange = () => {
-    S.plan[cb.id] = cb.checked; save(); cb.closest('.day').classList.toggle('checked', cb.checked);
-    if (cb.checked) { sfx('good'); toast('יום הושלם ✓'); }
-  });
 }
 
 /* one sentence per line: after ". " / "! " / "? " start a new line with a small gap */
@@ -1234,6 +1048,7 @@ new MutationObserver(() => splitSentences(app)).observe(app, { childList: true, 
 
 renderBar();
 renderHome();
+{ const m = location.hash.match(/^#skill=(\w+)$/); if (m && TRACK_DATA.skills[m[1]]) startBoss(m[1]); }
 splitSentences(app);
 </script>
 </body>
