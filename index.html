@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מסע המילים</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
   :root{
     --bg:#EEF1E5;
@@ -271,10 +273,13 @@
     .mg-card.wrong{ animation:none; }
   }
 </style>
+<link rel="stylesheet" href="/theme/words.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <div class="app">
   <div class="head">
+    <a class="brand" href="/">→ יאללה לומדים</a>
     <div class="compass">🧭</div>
     <span class="unit-tag" id="unitTag">Unit 1 · A Typical Day</span>
     <h1>מסע המילים</h1>
@@ -322,6 +327,7 @@
           <div class="qz-options" id="qzOptions"></div>
           <button class="qz-next" id="qzNext" hidden>הבא ←</button>
         </div>
+        <button class="btn ghost recap-end" id="qzStop" hidden>סיימתי להיום</button>
       </div>
       <div id="qzDone" class="qz-card qz-result" hidden>
         <h2>סיימת את החידון!</h2>
@@ -330,6 +336,7 @@
         <div class="qz-review" id="qzReview"></div>
         <button class="qz-next" id="qzRestart">נסו שוב</button>
       </div>
+      <div id="qzRecap"></div>
     </section>
   </main>
 </div>
@@ -410,6 +417,10 @@
     adj:   {label:"תארים",      c:"var(--adj)"},
     other: {label:"אחר",        c:"var(--other)"}
   };
+  /* What the end-of-practice summary needs to know about every word. */
+  window.TRACK_DATA = {page:"word-journey", title:"אנגלית ז׳, מסע המילים", causes:{}, items:{},
+    skills:{noun:"שמות עצם", verb:"פעלים", adj:"תארים", other:"מילים אחרות"}};
+  Object.keys(SETS).forEach(function(key){ SETS[key].words.forEach(function(w){ TRACK_DATA.items[key + "|" + w.en] = {s:w.cat, label:w.en + " = " + w.he}; }); });
   var catColor = function(cat){ return CATS[cat] ? CATS[cat].c : null; };
 
   var activeSet = "u1";
@@ -642,13 +653,17 @@
   var qzPrompt = document.getElementById("qzPrompt");
   var qzOptions = document.getElementById("qzOptions");
   var qzNext = document.getElementById("qzNext");
+  var qzStop = document.getElementById("qzStop");
+  var qzRecap = document.getElementById("qzRecap");
   var qzState = { started:false, qs:[], i:0, correct:0, results:[], answered:false };
 
   function startQuiz(){
     var words = pool();
     var n = Math.min(10, words.length);
     var chosen = shuffle(words).slice(0, n);
-    qzState = { started:true, qs:chosen, i:0, correct:0, results:[], answered:false };
+    qzState = { started:true, qs:chosen, i:0, correct:0, results:[], answered:false, began:Date.now() };
+    qzRecap.innerHTML = "";
+    qzStop.hidden = true;
     qzDone.hidden = true;
     qzPlay.hidden = false;
     renderDots();
@@ -706,6 +721,8 @@
     var right = chosen === correctAnswer;
     qzState.results[qzState.i] = right;
     if (right) qzState.correct++;
+    if (window.Track) Track.answer(activeSet + "|" + correctAnswer, right);
+    qzStop.hidden = !window.Recap;
 
     Array.prototype.forEach.call(qzOptions.querySelectorAll(".qz-opt"), function(b){
       b.disabled = true;
@@ -725,7 +742,13 @@
       finishQuiz();
     }
   });
+  qzStop.addEventListener("click", function(){ qzState.qs = qzState.qs.slice(0, qzState.results.length); finishQuiz(); });
+  function goSkill(cat){
+    document.querySelector('.tab[data-mode="quiz"]').click();
+    document.querySelector('.chip[data-cat="' + cat + '"]').click();
+  }
   function finishQuiz(){
+    if (window.Recap) Recap.show(qzRecap, {title:SETS[activeSet].tab, since:qzState.began, goSkill:goSkill});
     qzPlay.hidden = true;
     qzDone.hidden = false;
     document.getElementById("qzBig").textContent = qzState.correct + "/" + qzState.qs.length;
@@ -736,7 +759,7 @@
     var review = document.getElementById("qzReview");
     review.innerHTML = "";
     var missed = qzState.qs.filter(function(_, idx){ return qzState.results[idx] === false; });
-    if (missed.length){
+    if (missed.length && !window.Recap){
       var title = document.createElement("p");
       title.style.fontWeight = "700";
       title.style.marginBottom = "4px";
@@ -754,7 +777,10 @@
 
   /* ---------- init ---------- */
   renderFlash();
+  var fromLink = location.hash.match(/^#skill=(\w+)$/);
+  if (fromLink && CATS[fromLink[1]]) goSkill(fromLink[1]);
 })();
 </script>
+<script src="/track/recap.js"></script>
 </body>
 </html>

@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חזרה על דקדוק</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="icon" href="/icon.png?v=2">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));})();</script>
 <style>
   :root{
     --bg:#EEF1E5;
@@ -276,6 +278,8 @@
 
   @media (prefers-reduced-motion: reduce){ .pr-opt.try{ animation:none; } }
 </style>
+<link rel="stylesheet" href="/theme/words.css">
+<link rel="stylesheet" href="/theme/easy.css"><script src="/theme/easy.js"></script>
 </head>
 <body>
 <div class="app">
@@ -284,7 +288,7 @@
     <div class="icon">🌱</div>
     <h1>חזרה על דקדוק</h1>
     <p>ארבעה נושאים קטנים. בכל נושא: כלל אחד לזכור, דוגמאות, ותרגול קצר.</p>
-    <span class="calm">אין שעון, אין ציון. מותר לטעות כמה שרוצים 🙂</span>
+    <span class="calm">אין שעון. מותר לטעות כמה שרוצים 🙂</span>
   </div>
 
   <p class="tabs-title">👇 בחרו נושא</p>
@@ -602,6 +606,16 @@
     {q:"My favorite food ___ sushi.", a:["is","am","are"], why:"My favorite food = It → is"},
     {q:"My favorite color ___ blue.", a:["is","are"], why:"My favorite color = It → is"}
   ];
+  /* What the end-of-practice summary needs to know about every question. */
+  window.TRACK_DATA = {page:"word-journey-grammar", title:"אנגלית ז׳, דקדוק", causes:{}, items:{},
+    skills:{be:"am / is / are", have:"have / has", art:"a / an / some / any", me:"ספרו על עצמכם"}};
+  Object.keys(QUESTIONS).forEach(function(topic){ QUESTIONS[topic].forEach(function(q, k){ q.id = topic + k; TRACK_DATA.items[q.id] = {s:topic}; }); });
+  function goSkill(topic){
+    document.querySelector('.tab[data-topic="' + topic + '"]').click();
+    var card = document.querySelector('.practice[data-set="' + topic + '"]');
+    card.dispatchEvent(new Event("again"));
+    card.scrollIntoView();
+  }
   var TOPIC_COLOR = { be:"var(--accent)", have:"var(--verb)", art:"var(--adj)", me:"var(--other)" };
   var CHEERS = ["נכון! 🎉", "מעולה! ⭐", "יפה מאוד! 👏", "בדיוק! 💪", "כל הכבוד! 🌟"];
 
@@ -687,9 +701,10 @@
     var set = card.getAttribute("data-set");
     var box = el("div");
     card.appendChild(box);
-    var list, i;
+    var list, i, began;
 
-    function start(){ list = questionsFor(set); i = 0; show(); }
+    function start(){ list = questionsFor(set); i = 0; began = 0; show(); }
+    card.addEventListener("again", start);
 
     function show(){
       box.innerHTML = "";
@@ -720,6 +735,8 @@
         var b = el("button", "pr-opt", opt);
         b.type = "button";
         b.addEventListener("click", function(){
+          began = began || Date.now();
+          if (window.Track) Track.answer(q.id, opt === q.a[0]);
           if (opt === q.a[0]){
             blank.textContent = opt;
             b.classList.add("right");
@@ -745,12 +762,17 @@
       box.appendChild(opts);
       box.appendChild(msg);
       box.appendChild(actions);
+      if (i && window.Recap){
+        var stop = el("button", "btn ghost recap-end", "סיימתי להיום");
+        stop.addEventListener("click", function(){ box.innerHTML = ""; end(true); });
+        box.appendChild(stop);
+      }
     }
 
-    function end(){
+    function end(stopped){
       var wrap = el("div", "pr-end");
       wrap.appendChild(el("div", "big", "🌟"));
-      wrap.appendChild(el("h3", null, "סיימת את כל השאלות!"));
+      wrap.appendChild(el("h3", null, stopped ? "סיימנו להיום" : "סיימת את כל השאלות!"));
       wrap.appendChild(el("p", null, "רוצים עוד סיבוב? השאלות יופיעו בסדר אחר."));
       var actions = el("div", "pr-actions");
       var again = el("button", "btn", "עוד סיבוב");
@@ -758,6 +780,7 @@
       actions.appendChild(again);
       wrap.appendChild(actions);
       box.appendChild(wrap);
+      if (window.Recap) Recap.show(box, {title:"תרגול", since:began, items:function(id){ return list.some(function(x){ return x.q.id === id; }); }, goSkill:goSkill});
     }
 
     start();
@@ -842,5 +865,6 @@
   });
 })();
 </script>
+<script src="/track/recap.js"></script>
 </body>
 </html>
